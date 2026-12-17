@@ -1,6 +1,6 @@
 ---
 name: supplier-search-ranking
-version: 1.0.0
+version: 1.1.0
 tier: free
 description: Tìm nhà cung cấp trên 1688 và Alibaba bằng trình duyệt, xếp hạng Top nhà cung cấp và ghi chú hành động ngay cho Top 1; dùng khi người dùng có sản phẩm/ứng viên cần nguồn cung.
 ---
@@ -25,15 +25,15 @@ Bản Free tối thiểu phải trả lời được: **mua ở đâu, nhà cung
 
 ## Quy trình
 1. **Chuẩn hoá từ khóa:** dịch tên sản phẩm sang tiếng Trung cho 1688 và tiếng Anh cho Alibaba; giữ 2–4 biến thể từ khóa sát spec.
-2. **Tìm 1688 trước:** lấy tối thiểu 5 listing/nhà cung cấp liên quan nếu dữ liệu cho phép. Ghi link, tên shop/công ty, giá theo mốc số lượng, MOQ, địa điểm, năm hoạt động, nhãn nhà máy/xưởng nếu nền tảng hiển thị, giao dịch/review nếu có.
-3. **Tìm Alibaba đối chiếu:** lấy tối thiểu 3 listing/nhà cung cấp liên quan nếu dữ liệu cho phép. Ghi Verified Supplier/Trade Assurance nếu hiển thị, giá USD, MOQ, lead time và điều kiện giao hàng nếu có.
+2. **Tìm 1688 trước:** quét listing/nhà cung cấp liên quan, tổng 1688 + Alibaba tối thiểu 50. Ghi link, tên shop/công ty, giá theo mốc số lượng, MOQ, địa điểm, năm hoạt động, nhãn nhà máy/xưởng nếu nền tảng hiển thị, giao dịch/review nếu có.
+3. **Tìm Alibaba đối chiếu:** quét tiếp cho đủ tổng tối thiểu 50 supplier/listing cùng 1688. Ghi Verified Supplier/Trade Assurance nếu hiển thị, giá USD, MOQ, lead time và điều kiện giao hàng nếu có.
 4. **Loại trùng và loại không khớp spec:** cùng một nhà cung cấp đăng nhiều listing chỉ tính một lần trong ranking chính; listing sai chất liệu/quy cách/công dụng bị hạ hoặc loại, ghi lý do.
 5. **Chấm Supplier Score 100:** giá/MOQ 30, khớp spec 25, độ tin cậy nhà cung cấp 20, tín hiệu giao dịch/review 15, khả năng liên hệ/lead time 10. Thiếu dữ liệu thì không cho điểm tối đa ở tiêu chí đó và ghi `CHƯA KIỂM`.
-6. **Ranking Top 5:** xếp hạng, nêu điểm mạnh, rủi ro và dữ liệu còn thiếu của từng nhà cung cấp. Không gọi nhà cung cấp là xưởng gốc nếu nền tảng/bằng chứng chưa chứng minh.
+6. **Ranking Top 5 đứng đầu bảng:** 5 nhà cung cấp tốt nhất phải nằm ở 5 dòng đầu tiên của bảng dữ liệu, sau đó mới tới toàn bộ danh sách 50+ nhà cung cấp đã quét; nêu điểm mạnh, rủi ro và dữ liệu còn thiếu của từng nhà cung cấp. Không gọi nhà cung cấp là xưởng gốc nếu nền tảng/bằng chứng chưa chứng minh.
 7. **Ghi chú Top 1 để làm ngay:** ngay dưới bảng ranking, ghi rõ vì sao Top 1 đứng đầu, câu hỏi RFQ đầu tiên cần gửi, spec/giấy tờ cần xin, mốc số lượng cần báo giá và điều kiện khiến Top 1 bị loại. Không tự liên hệ/đặt hàng khi chưa được người dùng duyệt.
 
 ## Output bắt buộc
-- Bảng ranking Top 5 gồm nền tảng, nhà cung cấp, link, giá, MOQ, lead time nếu có, Supplier Score, nhãn dữ liệu và rủi ro.
+- Bảng dữ liệu tối thiểu 50+ nhà cung cấp/listing phân biệt, ghi tổng số đã quét ngay đầu bảng; Top 5 xếp hạng đứng đầu bảng, gồm nền tảng, nhà cung cấp, link, giá, MOQ, lead time nếu có, Supplier Score, nhãn dữ liệu và rủi ro.
 - Tách rõ số liệu 1688 và Alibaba; không quy đổi giá nếu chưa ghi tỷ giá/ngày quy đổi.
 - **Top 1 Action Note:** việc làm ngay, RFQ mẫu ngắn, dữ liệu cần xác minh và cổng dừng trước khi mua mẫu.
 - Danh sách dữ liệu còn thiếu và bước tiếp theo nhỏ nhất.
@@ -49,3 +49,27 @@ Bản Free tối thiểu phải trả lời được: **mua ở đâu, nhà cung
 - Coi giá 1688/Alibaba là landed cost.
 - Yêu cầu mật khẩu/OTP qua chat.
 - Tự liên hệ nhà cung cấp, gửi địa chỉ nhận hàng, xác nhận đơn hoặc đặt mẫu khi chưa được duyệt.
+
+## Cập nhật bắt buộc 17/12/2026 — Sheet 2 là dữ liệu gốc, tối thiểu 50 supplier
+- **Sheet 2 (Supplier Ranking 1688 + Alibaba) là sheet quan trọng nhất và là dữ liệu gốc của toàn bộ report.** Các sheet sau (Segment, STP, Beachhead, Top 3 đối thủ, Scorecard, Test) phải suy ra từ dữ liệu Sheet 2: giá/MOQ/spec/rating/mua lại của supplier quyết định khoảng giá, chất liệu/hình thức khả thi, biên lợi nhuận và verdict. Khi Sheet 2 thay đổi (supplier, giá, MOQ, rating, mua lại, spec), phải cập nhật lại mọi sheet phụ thuộc trong cùng lượt, không để sheet sau giữ số cũ.
+- **Số lượng tối thiểu: quét từ 50 supplier/listing trở lên** trên 1688 + Alibaba cộng lại, ghi rõ total đã quét, tách 1688/Alibaba, từ khóa và số trang đã xem. Không trình bày Top 5 như thể đó là tổng số search được.
+- **Tất cả 50+ supplier nằm chung Sheet 2**, không tách sheet phụ. Đầu Sheet 2 ghi total supplier + thông tin tổng quan, ngay dưới là **5 supplier tốt nhất đứng đầu bảng**, phần còn lại xếp tiếp theo điểm.
+- **Tiêu chí ưu tiên Top 5:** rating shop khoảng/từ **4.8** nếu nền tảng hiển thị thang này, **trên 1.000 rating/review của shop**, **tỷ lệ mua lại (回头率) ưu tiên trên 55%**; sau đó mới tới khớp spec, giá/MOQ, OEM/nhãn riêng, SDS/MSDS. Nền tảng không hiển thị chỉ số nào thì ghi `CHƯA KIỂM` và dùng chỉ số tương đương nền tảng có (1688: 好评率/回头率/giao dịch; Alibaba: store rating/review count), không bịa 4.8 hay mua lại.
+- 1688 search công khai xem được không cần login (ví dụ link `s.1688.com/selloffer/offer_search.htm?keywords=...&beginPage=1`); chỉ yêu cầu người dùng tự đăng nhập trên trình duyệt khi trang thật sự chặn giá/chi tiết.
+- Quy tắc này áp dụng cả Free và Pro, cả bản tiếng Anh và song ngữ VI-EN. Free không khóa Sheet 2.
+- Nhãn bộ lọc Top 5 (17/12/2026): số review/rating shop **trên 1.000 = ĐẠT**; rating ≥4.8 và mua lại >55% chưa xác minh được từ trang shop/chi tiết thì ghi **CẦN CHECK - REVIEWING**, không ghi UNCHECKED chung chung, và tiếp tục kiểm tra cho ứng viên Top 5.
+- **File input trước khi chạy (17/12/2026):** bắt buộc thu điều kiện đầu vào trước khi chạy report: (1) tên SP/link tham khảo + tìm chính xác hay tương tự + spec; (2) khoảng giá nhập + số lượng mong muốn; (3) nền tảng search — 1 trong 4 option: Alibaba+1688 / Shopee+TikTok / cả 4 / khác; (4) ngôn ngữ báo cáo cần xuất — toàn bộ report theo ngôn ngữ đã khai, không tự song ngữ; (5) yêu cầu người dùng đã login 1688 & Alibaba/trang web trên trình duyệt để lấy thông tin sống, không nhận mật khẩu/OTP qua chat. Thiếu mục bắt buộc thì hỏi/đưa file input, chưa chạy.
+- **Cảnh báo đỏ đầu report (sheet 1/00):** "Yêu cầu Người dùng đã login 1688 & Alibaba / trang web cần thiết sau khi nạp skill để lấy data chân thực nhất. Nếu họ quên thì nhắc, không được nạp dữ liệu ẩu." Dòng này bôi đỏ ngay sau dòng giới thiệu phạm vi Free/Pro.
+- **Review shop ghi số thực tế:** cột số review/rating shop luôn ghi số thật lấy được; **đạt (>1.000) chữ màu xanh, không đạt (≤1.000) chữ màu cam**; chỉ ghi CẦN CHECK - REVIEWING khi mở shop/chi tiết vẫn không hiển thị số. Rating/mua lại cũng ghi số thực tế khi lấy được.
+
+## Tổng hợp luật chốt 17/12/2026 (bản cuối, ưu tiên hơn nội dung cũ trái ngược)
+1. **File input trước khi chạy:** tên SP/link + chính xác hay tương tự; khoảng giá nhập + số lượng; nền tảng search chọn 1 trong 4 option (Alibaba+1688 / Shopee+TikTok / cả 4 / khác); ngôn ngữ báo cáo; đã login 1688 & Alibaba/trang web chưa. Thiếu mục bắt buộc thì chưa chạy.
+2. **Ngôn ngữ:** toàn bộ report theo ngôn ngữ người dùng khai báo. Khai tiếng Việt thì toàn bộ tiếng Việt, không song ngữ. Chỉ song ngữ khi khai song ngữ.
+3. **Login lấy data sống:** yêu cầu người dùng đã login 1688 & Alibaba/trang web cần thiết sau khi nạp skill để lấy data chân thực nhất. Họ quên thì nhắc, không nạp dữ liệu ẩu. Dòng cảnh báo này bôi đỏ ở sheet đầu tiên, ngay sau dòng giới thiệu Free/Pro.
+4. **Sheet 2 là dữ liệu gốc quan trọng nhất:** supplier 1688 + Alibaba, mở cả Free/Pro. Sheet sau suy ra từ Sheet 2; Sheet 2 đổi thì cập nhật sheet phụ thuộc cùng lượt.
+5. **Số lượng:** quét từ 50 supplier/listing trở lên, ghi total thật tách nền tảng, tất cả chung Sheet 2, 5 supplier tốt nhất đứng đầu bảng.
+6. **Top 5 ưu tiên:** rating shop ≥4.8, review shop trên 1.000, mua lại ưu tiên trên 55%, rồi spec/giá/MOQ/OEM/SDS.
+7. **Review shop ghi số thực tế:** đạt >1.000 chữ màu xanh, không đạt ≤1.000 chữ màu cam; chỉ ghi CẦN CHECK - REVIEWING khi mở shop/chi tiết vẫn không hiển thị số. Rating/mua lại cũng ghi số thực tế khi lấy được, chưa xác minh ghi CẦN CHECK - REVIEWING.
+8. Free mở Segment chất liệu + độ tuổi (2/5), STP, Beachhead, Sheet 2 supplier. Pro mở đủ 5 trục, Top 3 đối thủ, kinh tế đơn hàng. Brand Free ở trên, Pro ở dưới: Celina Growth CMO — vnlovenatural@gmail.com.
+- **Đổi tên theo phiên bản:** mỗi lần cập nhật report/file input phải đổi tên V2, V3... để người dùng thấy bản mới, không ghi đè cùng tên cũ.
+- **Version file (17/12/2026):** mỗi lần có update theo ý người dùng thì xuất file mới tăng version V2, V3, V4... trong tên file, **không ghi đè các version cũ**. Giữ nguyên file cũ để đối chiếu; báo rõ version mới nhất khi bàn giao.
