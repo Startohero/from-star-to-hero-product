@@ -4,7 +4,7 @@ Skill nghiên cứu thị trường + xếp hạng nhà cung cấp 1688/Alibaba,
 
 ## Link Free + Pro
 - **Free công khai — link chính để quảng bá:** https://github.com/Startohero/from-star-to-hero-product/tree/main/research-market-top3
-- **Pro V6 — Research Sourcing Product with Conversion Rate:** https://github.com/Startohero/from-star-to-hero-product-pro/tree/main/research-market-top3 (repo private, mua xong mới được cấp quyền, chưa mua thấy 404 là bình thường)
+- **Pro V7 — Research Sourcing Product with Conversion Rate:** https://github.com/Startohero/from-star-to-hero-product-pro/tree/main/research-market-top3 (repo private, mua xong mới được cấp quyền, chưa mua thấy 404 là bình thường)
 
 ## Free vs Pro
 | Tính năng | Free | Pro 1 — 500.000đ | Pro 2 — 1.000.000đ |
