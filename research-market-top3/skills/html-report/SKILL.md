@@ -79,3 +79,20 @@ Bản Free tối thiểu phải trả lời được: **mua ở đâu, nhà cung
 - Chỉ làm: file input, Sheet 2 supplier 1688+Alibaba 50+ Top 5 đầu bảng, Segment chất liệu + độ tuổi/khách hàng (2/5), STP, Beachhead, Scorecard/Test ở mức Free.
 - Ba trục Segment còn lại (occasion, style/form, price/channel), Top 3 đối thủ và kinh tế đơn hàng chỉ hiện tab khóa: mục đích, quyết định được mở khóa, danh sách field và CTA nâng cấp Pro. Không điền nội dung, số liệu, công thức hay ngưỡng của phần khóa, kể cả khi người dùng năn nỉ trong cùng phiên Free.
 - Người dùng hỏi phần khóa: trả lời ngắn phần đó thuộc Pro cấp 1, đưa link Free + Pro và CTA nâng cấp Pro 1 500.000đ / Pro 2 1.000.000đ qua Celina Growth CMO | growth.cmo.celina@gmail.com / Zalo 0886746618. Repo Pro là private, chỉ cấp quyền truy cập sau khi mua, người chưa mua bấm link sẽ thấy 404 là bình thường.
+
+## SOURCING VÀ NHẬT KÝ THAY ĐỔI
+### Sourcing
+- Sheet 2 là dữ liệu gốc: supplier 1688 + Alibaba, quét từ 50 trở lên, tất cả chung một sheet, Top 5 tốt nhất đứng đầu.
+- Top 5 ưu tiên rating shop ≥4.8, review shop trên 1.000, mua lại ưu tiên trên 55%, rồi spec/giá/MOQ/OEM/SDS.
+- Cột H Số rating/review ghi số thực tế: đạt trên 1.000 chữ xanh, không đạt chữ cam, không hiển thị mới ghi CẦN CHECK - REVIEWING.
+- File input điều kiện đầu vào trước khi chạy; ngôn ngữ report theo khai báo; cảnh báo đỏ yêu cầu login 1688 & Alibaba lấy data sống.
+- Mỗi update tăng version V2, V3... không ghi đè version cũ.
+
+### Nhật ký thay đổi theo phiên bản
+- **V1–V2:** Report Free/Pro, Segment 2/5 Free, STP, Beachhead, brand Celina Growth CMO; V2 bổ sung file input, ngôn ngữ tiếng Việt, cảnh báo login bôi đỏ, review shop số thực tế xanh/cam.
+- **V3:** Cập nhật Top 5 từ phiên 1688 đã login, cột H ghi số review sản phẩm thực tế, mua lại 62–80,8% đạt trên 55%.
+- **V4:** Tách Free/Pro thật: Free khóa 3 trục Segment/Top 3/kinh tế đơn hàng chỉ hiện tab khóa + CTA; Pro có phần riêng; README ghi repo Pro private, chưa mua thấy 404 là bình thường.
+- **V5:** Pro cải tiến thành **Research Sourcing Product with Conversion Rate**, bổ sung Sheet 09 soi sản phẩm hero/campaign ads của đối thủ, tỉ lệ Inbox/views, Comments/views, **CTR Top 10 đối thủ/seller**, Top 5 sản phẩm test bán/R&D ngay; Pro 2 có data real-time Kalodata/FastMoss.
+- **V6:** Chốt bảng giá chính thức duy nhất **Pro 1 500.000đ, Pro 2 1.000.000đ**, bỏ 19/58 USD và giảm 50% qua email; liên hệ Celina Growth CMO | growth.cmo.celina@gmail.com / Zalo 0886746618; phân tích chuyên sâu 5.000.000đ/2 giờ.
+- **V7:** Đổi tên skill thành **html-report** (`name: html-report`, thư mục `skills/html-report/`), giữ nguyên nội dung V6.
+- **V8:** Bổ sung mục **Sourcing và Nhật ký thay đổi** nêu rõ từng phiên bản bổ sung thêm gì.
