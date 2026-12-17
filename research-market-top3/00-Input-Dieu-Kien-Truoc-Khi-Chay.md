@@ -23,4 +23,4 @@ Chưa điền đủ mục bắt buộc thì chưa chạy report. Toàn bộ repo
 
 **Cổng chạy:** đủ mục 1, 1.1, 2, 2.1, 3, 4, 5 mới chạy. Sheet 2 supplier là dữ liệu gốc; các sheet sau suy ra từ Sheet 2, Sheet 2 đổi thì cập nhật sheet phụ thuộc trong cùng lượt.
 
-Celina Growth CMO — vnlovenatural@gmail.com
+Celina Growth CMO | growth.cmo.celina@gmail.com / Zalo 0886746618
