@@ -1,4 +1,4 @@
-# Product Growth OS V9 — Free
+# R&D - From Star to Hero V9 — Free
 
 Celina Growth CMO | growth.cmo.celina@gmail.com / Zalo 0886746618
 
