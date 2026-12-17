@@ -1,6 +1,6 @@
 ---
 name: product-scout
-version: 0.1.0
+version: 1.0.0
 description: Tìm và sàng lọc cơ hội sản phẩm bằng segment, cầu thị trường, đối thủ và review; dùng khi người dùng muốn tìm sản phẩm mới.
 ---
 
@@ -23,6 +23,7 @@ description: Tìm và sàng lọc cơ hội sản phẩm bằng segment, cầu t
 3. Soi đối thủ đang bán, giá, định vị và điểm yếu lặp lại trong review 1–3 sao.
 4. Chấm sàng lọc sơ bộ, gắn nhãn ĐO THẬT/ƯỚC TÍNH/CHƯA KIỂM cho từng chỉ số.
 5. Xếp hạng ứng viên và dừng ở cổng chọn mã đi sâu.
+6. Với ứng viên được chọn, bàn giao ngay sang `supplier-search-ranking` để tìm nhà cung cấp 1688 + Alibaba, ranking Top 5 và ghi Top 1 Action Note.
 
 ## Output bắt buộc
 - Bảng ứng viên, segment, bằng chứng cầu, đối thủ, pain point, điểm tạm tính và dữ liệu còn thiếu.

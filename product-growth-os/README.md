@@ -6,6 +6,7 @@ Tìm cơ hội sản phẩm bằng bằng chứng, không bằng cảm tính. B�
 
 - CORE điều hành chống bịa dữ liệu và cấm GO khi thiếu dữ liệu trọng yếu.
 - Product Scout: segment, cầu thị trường, đối thủ, review 1–3 sao và sàng lọc sơ bộ.
+- **Supplier Search & Ranking:** tìm nhà cung cấp trên **1688 + Alibaba** bằng trình duyệt, ranking Top 5 theo Supplier Score 100 và ghi chú hành động ngay cho Top 1. Nếu 1688 yêu cầu đăng nhập, người dùng tự đăng nhập trực tiếp trên trình duyệt; không gửi mật khẩu/OTP qua chat.
 - Khung chấm điểm và checklist dữ liệu cần xác minh.
 - Bộ test cơ bản cho Happy Path, Missing Data và lỗi nghiêm trọng.
 
