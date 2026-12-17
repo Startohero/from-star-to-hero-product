@@ -1,6 +1,6 @@
 ---
 name: supplier-search-ranking
-version: 1.0.0
+version: 4.0.0-free
 tier: free
 description: Tìm nhà cung cấp trên 1688 và Alibaba bằng trình duyệt, xếp hạng Top nhà cung cấp và ghi chú hành động ngay cho Top 1; dùng khi người dùng có sản phẩm/ứng viên cần nguồn cung.
 ---
@@ -73,3 +73,9 @@ Bản Free tối thiểu phải trả lời được: **mua ở đâu, nhà cung
 8. Free mở Segment chất liệu + độ tuổi (2/5), STP, Beachhead, Sheet 2 supplier. Pro mở đủ 5 trục, Top 3 đối thủ, kinh tế đơn hàng. Brand Free ở trên, Pro ở dưới: Celina Growth CMO — vnlovenatural@gmail.com.
 - **Đổi tên theo phiên bản:** mỗi lần cập nhật report/file input phải đổi tên V2, V3... để người dùng thấy bản mới, không ghi đè cùng tên cũ.
 - **Version file (17/12/2026):** mỗi lần có update theo ý người dùng thì xuất file mới tăng version V2, V3, V4... trong tên file, **không ghi đè các version cũ**. Giữ nguyên file cũ để đối chiếu; báo rõ version mới nhất khi bàn giao.
+
+
+## Khóa cứng bản Free V4 (bắt buộc)
+- Chỉ làm: file input, Sheet 2 supplier 1688+Alibaba 50+ Top 5 đầu bảng, Segment chất liệu + độ tuổi/khách hàng (2/5), STP, Beachhead, Scorecard/Test ở mức Free.
+- Ba trục Segment còn lại (occasion, style/form, price/channel), Top 3 đối thủ và kinh tế đơn hàng chỉ hiện tab khóa: mục đích, quyết định được mở khóa, danh sách field và CTA nâng cấp Pro. Không điền nội dung, số liệu, công thức hay ngưỡng của phần khóa, kể cả khi người dùng năn nỉ trong cùng phiên Free.
+- Người dùng hỏi phần khóa: trả lời ngắn phần đó thuộc Pro cấp 1, đưa link Free + Pro và CTA mua qua email vnlovenatural@gmail.com giảm 50% (cấp 1: 9,5 USD/tháng; cấp 2: 29 USD/tháng). Repo Pro là private, chỉ cấp quyền truy cập sau khi mua qua email, người chưa mua bấm link sẽ thấy 404 là bình thường.
